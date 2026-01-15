@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieHub VIP - Stream Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --accent: #ff0000; --bg-dark: #080808; --card-bg: #111; }
+        body { background: var(--bg-dark); color: #fff; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+        
+        /* Premium Navigation */
+        .navbar { display: flex; align-items: center; justify-content: space-between; padding: 15px 5%; background: rgba(0,0,0,0.95); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #222; }
+        .logo { font-size: 24px; font-weight: 900; color: var(--accent); text-decoration: none; letter-spacing: -1px; }
+        .nav-items { display: flex; gap: 20px; font-size: 14px; font-weight: 500; color: #bbb; }
+
+        /* Fake Video Player Section */
+        .player-container { width: 100%; max-width: 900px; margin: 20px auto; background: #000; position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #333; box-shadow: 0 10px 50px rgba(255,0,0,0.1); }
+        .video-placeholder { width: 100%; aspect-ratio: 16/9; background: url('https://i.postimg.cc/SNBbrkHn/20241205070538-jdjdiwkjncjncc-2024-12-05T123407-366.jpg') center/cover; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .play-icon { font-size: 80px; color: rgba(255,255,255,0.9); transition: 0.3s; }
+        .video-placeholder:hover .play-icon { transform: scale(1.2); color: var(--accent); }
+        .player-controls { position: absolute; bottom: 0; width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.9)); padding: 15px; display: flex; align-items: center; gap: 15px; box-sizing: border-box; }
+        
+        /* Progress Bar Update: ৫% এ রাখা হয়েছে যাতে শুরু থেকে দেখায় */
+        .progress-bar { flex-grow: 1; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; position: relative; }
+        .progress-bar::after { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 5%; background: var(--accent); }
+
+        /* Movie Info & Fast Download Buttons */
+        .movie-header { padding: 0 5%; margin-top: 30px; }
+        .movie-header h1 { font-size: 32px; margin: 0; }
+        .movie-meta { color: #888; font-size: 14px; margin: 10px 0; display: flex; gap: 15px; }
+        
+        .dl-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; padding: 20px 5%; }
+        .dl-btn { background: var(--card-bg); border: 1px solid #333; padding: 15px; border-radius: 8px; text-decoration: none; color: #fff; text-align: center; transition: 0.3s; }
+        .dl-btn:hover { background: #222; border-color: var(--accent); }
+        .dl-btn i { font-size: 20px; color: var(--accent); margin-bottom: 5px; display: block; }
+        .dl-btn span { font-size: 11px; color: #666; display: block; }
+
+        /* Recommended Grid */
+        .grid-title { padding: 20px 5% 10px; font-size: 20px; font-weight: bold; }
+        .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px; padding: 0 5% 40px; }
+        .m-card { border-radius: 8px; overflow: hidden; position: relative; cursor: pointer; border: 1px solid #222; transition: 0.3s; }
+        .m-card:hover { border-color: var(--accent); transform: scale(1.05); }
+        .m-card img { width: 100%; height: 200px; object-fit: cover; }
+        .badge { position: absolute; top: 8px; left: 8px; background: var(--accent); font-size: 10px; padding: 2px 6px; border-radius: 3px; font-weight: bold; }
+
+        /* Footer Section Update */
+        .footer-main { background: #000; padding: 50px 5% 20px; border-top: 1px solid #222; margin-top: 30px; text-align: center; }
+        .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 25px; }
+        .footer-links a { color: #888; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--accent); }
+        .footer-socials { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; color: #555; font-size: 20px; }
+        .copy-text { color: #444; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">MOVIEHUB<span style="color:#fff">.VIP</span></a>
+        <div class="nav-items">
+            <span>Home</span>
+            <span>Movies</span>
+            <span>Live TV</span>
+        </div>
+    </nav>
+
+    <div class="player-container" onclick="window.open('YOUR_ADSTERRA_DIRECT_LINK', '_blank')">
+        <div class="video-placeholder">
+            <i class="fas fa-play-circle play-icon"></i>
+        </div>
+        <div class="player-controls">
+            <i class="fas fa-pause"></i>
+            <div class="progress-bar"></div>
+            <i class="fas fa-volume-up"></i>
+            <i class="fas fa-expand"></i>
+        </div>
+    </div>
+
+    <div class="movie-header">
+        <h1>Pusha 2</h1>
+        <div class="movie-meta">
+            <span>2026</span>
+            <span style="border: 1px solid #444; padding: 0 5px; border-radius: 3px;">18+</span>
+            <span>UHD 4K</span>
+            <span style="color:#27ae60"><i class="fas fa-check-circle"></i> Verified Server</span>
+        </div>
+    </div>
+
+    <div class="dl-section">
+        <a href="https://flourishingscreencousin.com/pfv230q35b?key=540fc6c358b1f15d42fd41f48d550ca1" target="_blank" class="dl-btn">
+            <i class="fas fa-bolt"></i>
+            <b>Download 4K (2.4 GB)</b>
+            <span>With Subtitles</span>
+        </a>
+        <a href="https://flourishingscreencousin.com/zx48bpqq?key=e4d6db831da0f5d01e1b75927770f74d" target="_blank" class="dl-btn">
+            <i class="fas fa-closed-captioning"></i>
+            <b>Download 1080p (1.1 GB)</b>
+            <span>With Subtitles</span>
+        </a>
+        <a href="https://flourishingscreencousin.com/eyzrugrx?key=3575a545e76c88cebb7b37c809fb05ff" target="_blank" class="dl-btn">
+            <i class="fas fa-mobile-alt"></i>
+            <b>Mobile Version 480p (450 MB)</b>
+            <span>With Subtitles</span>
+        </a>
+    </div>
+
+    <div class="grid-title">More Like This</div>
+    <div class="movie-grid" id="movieBox"></div>
+
+    <footer class="footer-main">
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Contact Us</a>
+            <a href="#">DMCA</a>
+        </div>
+        <div class="footer-socials">
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-telegram-plane"></i>
+            <i class="fab fa-instagram"></i>
+        </div>
+        <div class="copy-text">
+            &copy; 2026 MovieHub Entertainment. Developed for Premium VIP Access.
+        </div>
+    </footer>
+
+    <script>
+        const adLink = "https://flourishingscreencousin.com/pe49bggmy?key=3506add35bb2256c40d654ea83f4e7b9";
+        const posters = [
+            "https://i.postimg.cc/7ZX8y0fZ/61s1GEAAi8L-UF894-1000-QL80.jpg",
+            "https://i.postimg.cc/B6LdDzNt/attachment-antman-and-the-wasp-quantumania-ver2-xlg.webp",
+            "https://i.postimg.cc/NMXzS2yd/6bf9e2204837309-66b090b10116d.jpg",
+            "https://i.postimg.cc/T3cHXX38/Pathaan-4.jpg",
+            "https://i.postimg.cc/TP72kF8w/e7e71b32081207-566e8c71861f8.webp",
+            "https://i.postimg.cc/V6FNqvYW/42316391b1c902a065bbcd13b66b2e1a.jpg"
+        ];
+        const box = document.getElementById('movieBox');
+        posters.forEach(img => {
+            box.innerHTML += `
+                <div class="m-card" onclick="window.open(adLink, '_blank')">
+                    <div class="badge">VIP</div>
+                    <img src="${img}">
+                </div>
+            `;
+        });
+    </script>
+</body>
+  </html>
+  
